@@ -1,0 +1,25 @@
+# local only
+local_only/
+*.env
+
+# runtime data
+data/
+jobs/
+
+# python / os / editors
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.swp
+~$*
+
+
+# secrets
+*token*.txt
+*.pem
+*.key
