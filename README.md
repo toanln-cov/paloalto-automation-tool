@@ -66,6 +66,19 @@ The tool requires a password change at first login. The TLS certificate is gener
 
 How to use the tool is described in the tool's Guide page.
 
+The `admin` account signs in to both the tool and the Django admin page (`/admin`). Use these commands on the Docker host to reset the admin password or unlock the account:
+
+- Forgot the password: set a new password (asked twice):
+
+  ```sh
+  docker exec -it pa-automation /opt/venv/bin/python /var/www/html/manage.py changepassword admin
+  ```
+- Locked out after too many failed logins: unlock the account without waiting for the lockout to end (the password does not change):
+
+  ```sh
+  docker exec pa-automation /opt/venv/bin/python /var/www/html/manage.py axes_reset_username admin
+  ```
+
 ## Update and stop
 
 The data is not inside the container. It is in 2 folders next to `docker-compose.yml`:
